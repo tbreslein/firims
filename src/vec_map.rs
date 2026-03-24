@@ -293,7 +293,7 @@ impl<const LOWER: usize, const UPPER: usize, K: Integer, V> VecMap<LOWER, UPPER,
     /// assert_eq!(keys.next(), Some(32));
     /// assert_eq!(keys.next(), None);
     /// ```
-    pub fn keys(&self) -> Keys<LOWER, UPPER, K, V> {
+    pub fn keys(&self) -> Keys<'_, LOWER, UPPER, K, V> {
         Keys::new(self)
     }
 
@@ -333,7 +333,7 @@ impl<const LOWER: usize, const UPPER: usize, K: Integer, V> VecMap<LOWER, UPPER,
     /// assert_eq!(values.next(), Some(&33.3));
     /// assert_eq!(values.next(), None);
     /// ```
-    pub fn values(&self) -> Values<LOWER, UPPER, K, V> {
+    pub fn values(&self) -> Values<'_, LOWER, UPPER, K, V> {
         Values::new(self)
     }
 
@@ -354,7 +354,7 @@ impl<const LOWER: usize, const UPPER: usize, K: Integer, V> VecMap<LOWER, UPPER,
     /// assert_eq!(values.next(), Some(&mut 33.3));
     /// assert_eq!(values.next(), None);
     /// ```
-    pub fn values_mut(&mut self) -> ValuesMut<LOWER, UPPER, K, V> {
+    pub fn values_mut(&mut self) -> ValuesMut<'_, LOWER, UPPER, K, V> {
         ValuesMut::new(self)
     }
 
@@ -394,7 +394,7 @@ impl<const LOWER: usize, const UPPER: usize, K: Integer, V> VecMap<LOWER, UPPER,
     /// assert_eq!(iter.next(), Some((32, &33.3)));
     /// assert_eq!(iter.next(), None);
     /// ```
-    pub fn iter(&self) -> Iter<LOWER, UPPER, K, V> {
+    pub fn iter(&self) -> Iter<'_, LOWER, UPPER, K, V> {
         Iter::new(self)
     }
 
@@ -415,7 +415,7 @@ impl<const LOWER: usize, const UPPER: usize, K: Integer, V> VecMap<LOWER, UPPER,
     /// assert_eq!(iter.next(), Some((32, &mut 33.3)));
     /// assert_eq!(iter.next(), None);
     /// ```
-    pub fn iter_mut(&mut self) -> IterMut<LOWER, UPPER, K, V> {
+    pub fn iter_mut(&mut self) -> IterMut<'_, LOWER, UPPER, K, V> {
         IterMut::new(self)
     }
 
@@ -439,7 +439,7 @@ impl<const LOWER: usize, const UPPER: usize, K: Integer, V> VecMap<LOWER, UPPER,
     /// }
     /// assert!(foo.is_empty());
     /// ```
-    pub fn drain(&mut self) -> Drain<LOWER, UPPER, K, V> {
+    pub fn drain(&mut self) -> Drain<'_, LOWER, UPPER, K, V> {
         Drain::new(self)
     }
 
