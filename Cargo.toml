@@ -1,13 +1,13 @@
 [package]
 name = "firims"
 description = "fixed range integer maps and sets"
-authors = ["Tommy Breslein <codeberg.org/tbreslein>"]
+authors = ["Tommy Breslein <tangled.org/tbreslein.tngl.sh>"]
 version = "2.4.3"
 edition = "2021"
 license = "MIT"
 readme = "README.md"
 documentation = "https://docs.rs/firims"
-repository = "https://codeberg.org/tbreslein/firims"
+repository = "https://tangled.org/tbreslein.tngl.sh/firims"
 exclude = [ "./bench_results/*" ]
 keywords = [ "data-structures" ]
 categories = [ "data-structures" ]
