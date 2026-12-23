@@ -1,0 +1,42 @@
+when:
+  - event: ["push", "manual"]
+    branch: ["*"]
+    tag: ["*"]
+
+engine: nixery
+clone:
+  skip: true
+
+dependencies:
+  nixpkgs:
+    - bash
+    - cacert
+    - coreutils
+    - git
+    - openssh
+
+steps:
+  - name: mirror to github
+    command: |
+      set -euo pipefail
+      : "${GITHUB_DEPLOY_KEY:?missing GITHUB_DEPLOY_KEY secret}"
+      remote="git@github.com:tbreslein/${TANGLED_REPO_NAME}.git"
+
+      tmp=$(mktemp -d)
+      trap 'rm -rf "$tmp"' EXIT
+      umask 077
+      printf '%s\n' "$GITHUB_DEPLOY_KEY" | tr -d '\r' > "$tmp/deploy_key"
+      printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$tmp/known_hosts"
+      # nixery containers run as root without a passwd entry; ssh needs one
+      id -un >/dev/null 2>&1 ||
+        echo "root:x:$(id -u):$(id -g):root:${HOME:-/tmp}:/bin/sh" >> /etc/passwd
+      export GIT_SSH_COMMAND="ssh -i $tmp/deploy_key -o IdentitiesOnly=yes -o UserKnownHostsFile=$tmp/known_hosts -o StrictHostKeyChecking=yes"
+      if [ -f /etc/ssl/certs/ca-bundle.crt ]; then
+        export GIT_SSL_CAINFO=/etc/ssl/certs/ca-bundle.crt
+      fi
+
+      git init --bare "$tmp/mirror.git"
+      git -C "$tmp/mirror.git" fetch --prune "$TANGLED_REPO_URL" \
+        '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'
+      git -C "$tmp/mirror.git" push "$remote" \
+        'refs/heads/*:refs/heads/*' 'refs/tags/*:refs/tags/*'
